@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặc sản Nghệ An – Hương vị xứ Nghệ</title>
+    <style>
+        :root {
+            --primary: #b33b19;
+            --secondary: #ed8b32;
+            --dark-brown: #5a2514;
+            --bg-cream: #fff8ed;
+            --bg-accent: #f6e1c8;
+            --text-color: #2d2d2d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth; /* Cuộn trang mượt mà khi bấm menu */
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        header h1 {
+            font-size: clamp(28px, 5vw, 42px); /* Tự co giãn cỡ chữ theo màn hình */
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        /* Thanh điều hướng ghim cố định khi cuộn */
+        nav {
+            background-color: var(--dark-brown);
+            padding: 14px 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 18px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: color 0.25s ease;
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        /* Phần giới thiệu mở đầu */
+        .intro {
+            text-align: center;
+            max-width: 750px;
+            margin: 40px auto 20px;
+            padding: 0 20px;
+        }
+
+        .intro h2 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+        }
+
+        /* Lưới danh sách món ăn */
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+            max-width: 1200px;
+            margin: 0 auto 50px;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(179, 59, 25, 0.15);
+        }
+
+        .card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-body {
+            padding: 18px 20px 22px;
+            flex-grow: 1;
+        }
+
+        .card h3 {
+            color: var(--primary);
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 0.96rem;
+            color: #4a4a4a;
+        }
+
+        /* Phần giới thiệu cuối trang */
+        .about {
+            background-color: var(--bg-accent);
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about h2 {
+            color: var(--dark-brown);
+            font-size: 1.7rem;
+            margin-bottom: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-brown);
+            color: #f0e6e1;
+            text-align: center;
+            padding: 24px 15px;
+            font-size: 0.92rem;
+        }
+
+        footer p + p {
+            margin-top: 6px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header id="home">
+        <h1>Đặc sản Nghệ An</h1>
+        <p>Hương vị quê hương – Đậm đà bản sắc miền Trung</p>
+    </header>
+
+    <nav aria-label="Điều hướng chính">
+        <a href="#home">Trang chủ</a>
+        <a href="#food">Đặc sản</a>
+        <a href="#about">Giới thiệu</a>
+    </nav>
+
+    <main>
+        <section class="intro">
+            <h2>Khám phá ẩm thực xứ Nghệ</h2>
+            <p>
+                Nghệ An không chỉ nổi tiếng với những danh lam thắng cảnh hữu tình 
+                mà còn níu chân du khách bởi nền ẩm thực mộc mạc, đậm đà hương vị riêng.
+            </p>
+        </section>
+
+        <section class="container" id="food" aria-label="Danh sách đặc sản">
+            <article class="card">
+                <img src="https://cdn.phototourl.com/anon/2026-11-30-a7c6ff79-3b4f-4ec2-93ea-e5ef477e693c.jpg" 
+                     alt="Bát cháo lươn Nghệ An nóng hổi với hành răm và ớt cay" 
+                     loading="lazy">
+                <div class="card-body">
+                    <h3>1. Cháo lươn Nghệ An</h3>
+                    <p>
+                        Cháo lươn có vị cay thơm nồng ấm, nước dùng ngọt thanh, thịt lươn đồng 
+                        xào nghệ mềm ngọt, thấm đẫm gia vị đặc trưng của xứ Nghệ.
+                    </p>
+                </div>
+            </article>
+
+            <article class="card">
+                <img src="https://cdn.phototourl.com/anon/2026-11-30-7a8e41ba-f1a2-4af6-ae0f-9d53ff400ef2.jpg" 
+                     alt="Đĩa nhút Thanh Chương làm từ mít xanh muối chua" 
+                     loading="lazy">
+                <div class="card-body">
+                    <h3>2. Nhút Thanh Chương</h3>
+                    <p>
+                        Nhút được làm công phu từ mít xanh muối chua, có vị chua thanh giòn sần sật, 
+                        thường dùng để nộm tai heo, nấu canh chua hoặc ăn kèm cơm nóng.
+                    </p>
+                </div>
+            </article>
+
+            <article class="card">
+                <img src="https://cdn.phototourl.com/anon/2026-11-30-22638f21-bf00-419c-9dd3-657cca3fb696.jpg" 
+                     alt="Chum tương Nam Đàn truyền thống màu nâu vàng sóng sánh" 
+                     loading="lazy">
+                <div class="card-body">
+                    <h3>3. Tương Nam Đàn</h3>
+                    <p>
+                        Tương Nam Đàn lên men tự nhiên từ đậu tương, nếp cái hoa vàng và ngô, 
+                        có màu nâu vàng óng ả cùng vị ngọt bùi, thơm dịu khó quên.
+                    </p>
+                </div>
+            </article>
+
+            <article class="card">
+                <img src="https://cdn.phototourl.com/anon/2026-11-30-3dc099bf-5d31-455a-94d0-dae904ed707a.jpg" 
+                     alt="Những trái cam Xã Đoài chín vàng mọng nước" 
+                     loading="lazy">
+                <div class="card-body">
+                    <h3>4. Cam Xã Đoài</h3>
+                    <p>
+                        Cam Xã Đoài từng là sản vật tiến vua, nổi tiếng với vỏ mỏng vàng ươm, 
+                        mọng nước, vị ngọt thanh khiết và hương thơm dịu lan tỏa.
+                    </p>
+                </div>
+            </article>
+        </section>
+
+        <section class="about" id="about">
+            <div class="about-content">
+                <h2>Giới thiệu về Nghệ An</h2>
+                <p>
+                    Nghệ An là vùng đất địa linh nhân kiệt, giàu truyền thống văn hóa, lịch sử 
+                    và sở hữu nền ẩm thực phong phú. Những món đặc sản bình dị mà tinh tế trên 
+                    chính là kết tinh từ sự cần cù, mến khách của con người và quê hương xứ Nghệ.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Website giới thiệu đặc sản Nghệ An</p>
+        <p>© 2026 – Tự hào quê hương xứ Nghệ</p>
+    </footer>
+
+</body>
+</html>
